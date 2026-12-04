@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="description" content="Organiza y gestiona tus archivos en un espacio cálido, sencillo y personal.">
+  <title>Otaki Factory — Tu espacio de archivos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Otaki Factory, inicio">
+        <img class="brand-image" src="assets/logo.png" alt="Otaki Factory">
+      </a>
+      <button class="upload-button" id="uploadButton"><span class="upload-plus">+</span> Subir archivo</button>
+      <input id="fileInput" type="file" multiple hidden>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-section="drive"><span class="nav-icon">▦</span> Mi unidad</button>
+        <button class="nav-link" data-section="recent"><span class="nav-icon">◷</span> Recientes</button>
+        <button class="nav-link" data-section="favorites"><span class="nav-icon">♡</span> Favoritos</button>
+        <button class="nav-link" data-section="trash"><span class="nav-icon">⌑</span> Papelera</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-heading"><span>Almacenamiento</span><span id="storageLabel">0 B de 5 GB</span></div>
+        <div class="storage-track"><span id="storageBar"></span></div>
+        <p class="storage-caption" id="storageCaption">Tu espacio está listo para ti.</p>
+        <div class="sidebar-foot"><span class="status-dot"></span> Tus archivos, solo tuyos</div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+        <label class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Busca en tus archivos" aria-label="Buscar archivos">
+          <kbd>⌘ K</kbd>
+          <button id="clearSearch" class="clear-search" aria-label="Borrar búsqueda" hidden>×</button>
+        </label>
+        <button class="avatar" aria-label="Tu perfil">A</button>
+      </header>
+
+      <section class="workspace" id="dropZone">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow" id="eyebrow">TU ESPACIO PERSONAL</div>
+            <h1 id="pageTitle">Mi unidad<span class="heading-period">.</span></h1>
+            <div class="breadcrumbs" id="breadcrumbs"></div>
+          </div>
+          <button class="new-folder-button" id="newFolderButton"><span>＋</span> Nueva carpeta</button>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" aria-label="Filtrar por tipo">
+            <button class="filter-chip selected" data-filter="all">Todo</button>
+            <button class="filter-chip" data-filter="image">Imágenes</button>
+            <button class="filter-chip" data-filter="document">Documentos</button>
+            <button class="filter-chip" data-filter="other">Otros</button>
+          </div>
+          <div class="view-actions">
+            <span class="item-count" id="itemCount"></span>
+            <div class="view-toggle" aria-label="Cambiar vista">
+              <button class="view-button selected" data-view="grid" aria-label="Vista de cuadrícula" title="Cuadrícula">▦</button>
+              <button class="view-button" data-view="list" aria-label="Vista de lista" title="Lista">☷</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="drop-hint" id="dropHint"><span>↓</span> Suelta tus archivos aquí para subirlos</div>
+        <div class="file-grid" id="fileGrid"></div>
+        <section class="empty-state" id="emptyState" hidden>
+          <div class="empty-art"><span>✳</span><span>◌</span><span>✳</span></div>
+          <h2 id="emptyTitle">Un espacio para tus ideas.</h2>
+          <p id="emptyMessage">Sube tu primer archivo o crea una carpeta para empezar.</p>
+          <button class="empty-action" id="emptyUpload">Subir un archivo <span>↗</span></button>
+        </section>
+        <footer class="workspace-footer"><span>Hecho para guardar lo que importa.</span><span id="footerCount"></span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></section>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
